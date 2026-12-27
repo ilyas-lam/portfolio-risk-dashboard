@@ -6,8 +6,7 @@ Most risk dashboards stop at a number: "you should not lose more than X". I buil
 
 Build a portfolio of 5 to 10 US stocks. The terminal measures its risk, replays it through four market crashes, then checks how often real losses went beyond the estimate.
 
-<!-- Drag the demo video here, then delete the screenshot line below -->
-![Checking the VaR against real losses](docs/dashboard.png)
+
 
 ## What I found
 
@@ -23,6 +22,8 @@ With an equal-weight portfolio of all 10 stocks and a 99% Value at Risk (VaR):
 - **It reacts late.** On 16 March 2020 the portfolio lost 10.8%, against a VaR of 3.3%.
 
 These results use 500 days of history for each estimate and prices from 1998 to 2022.
+
+**In the video, I test the Defensive portfolio instead.** Its historical VaR failed 73 times against 58 expected, which only just passes the Kupiec test (p = 0.055). The normal version failed 111 times and does not pass. So the same VaR method can look fine on one portfolio and fail on another.
 
 ## What it does
 
@@ -80,7 +81,7 @@ Then:
 git clone https://github.com/ilyas-lam/portfolio-risk-dashboard.git
 cd portfolio-risk-dashboard
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -115,11 +116,11 @@ python -m pytest
 ## Project structure
 
 ```
-app.py          Streamlit interface
-risk/           Data loading, formulas, charts and commands
-data/           Saved prices and their source
-docs/           Screenshot
-tests/          Tests
+app.py Streamlit interface
+risk/ Data loading, formulas, charts and commands
+data/ Saved prices and their source
+docs/ Screenshot
+tests/ Tests
 ```
 
 ## About
