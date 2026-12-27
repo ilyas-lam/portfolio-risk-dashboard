@@ -1,6 +1,16 @@
 [theme]
-base = "light"
-primaryColor = "#1F4E8C"
+base = "dark"
+primaryColor = "#cf8d00"
+backgroundColor = "#07090c"
+secondaryBackgroundColor = "#0d1014"
+textColor = "#d5d9df"
+borderColor = "#262c35"
+font = "monospace"
+headingFont = "monospace"
+baseRadius = "none"
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
