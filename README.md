@@ -119,7 +119,7 @@ python -m pytest
 app.py Streamlit interface
 risk/ Data loading, formulas, charts and commands
 data/ Saved prices and their source
-docs/ Screenshot
+docs/ Demo video
 tests/ Tests
 ```
 
