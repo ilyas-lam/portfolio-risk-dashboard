@@ -6,7 +6,7 @@ Most risk dashboards stop at a number: "you should not lose more than X". I buil
 
 Build a portfolio of 5 to 10 US stocks. The terminal measures its risk, replays it through four market crashes, then checks how often real losses went beyond the estimate.
 
-
+https://github.com/user-attachments/assets/12883be3-7ae7-40d1-8525-5563be9225dd
 
 ## What I found
 
