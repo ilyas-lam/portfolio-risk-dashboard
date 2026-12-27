@@ -1,8 +1,10 @@
-# Portfolio Risk and Stress Test Dashboard
+# Risk Terminal
+
+A terminal-style dashboard for portfolio risk, stress tests and VaR backtesting.
 
 Most risk dashboards stop at a number: "you should not lose more than X". I built this one to ask the next question: **was that number any good?**
 
-Build a portfolio of 5 to 10 US stocks. The dashboard measures its risk, replays it through four market crashes, then checks how often real losses went beyond the estimate.
+Build a portfolio of 5 to 10 US stocks. The terminal measures its risk, replays it through four market crashes, then checks how often real losses went beyond the estimate.
 
 <!-- Drag the demo video here, then delete the screenshot line below -->
 ![Checking the VaR against real losses](docs/dashboard.png)
@@ -24,10 +26,27 @@ These results use 500 days of history for each estimate and prices from 1998 to 
 
 ## What it does
 
-1. **Measure the risk:** volatility, 1-day VaR, expected shortfall and maximum drawdown.
-2. **Find what drives it:** each stock's share of the risk against its share of the money, and a correlation table.
-3. **Stress test it:** the 2008 crisis, the Covid crash, the dot-com crash and the 2022 rate shock, compared with the S&P 500.
-4. **Check the VaR:** every breach since 1999 or later, breaches by year, and a Kupiec test of whether the gap could be chance.
+| Screen | What it shows |
+|---|---|
+| `RISK` | Volatility, 1-day VaR, expected shortfall and maximum drawdown |
+| `DRIVERS` | Each stock's share of the risk against its share of the money, and correlations |
+| `STRESS` | The 2008 crisis, the Covid crash, the dot-com crash and the 2022 rate shock, against the S&P 500 |
+| `BACKTEST` | Every VaR breach, breaches by year, and a Kupiec test of whether the gap could be chance |
+
+## Use the command line
+
+Type a command, or click. Every button runs the same commands, and the session log keeps track.
+
+| Command | What it does |
+|---|---|
+| `STRESS 2008` | Replay a crash: `2008`, `COVID`, `DOTCOM` or `2022` |
+| `BACKTEST NORMAL 500` | Test the VaR: `HIST` or `NORMAL`, with 250, 500 or 1000 days |
+| `LOAD DEFENSIVE` | Load a portfolio: `EQUAL`, `DEFENSIVE` or `GROWTH` |
+| `SET AAPL 25` | Change one weight. Use 0 to remove a stock |
+| `CONF 95` | Confidence level: 95 or 99 |
+| `PERIOD 5Y` | Period on the risk screen: `FULL`, `5Y` or `1Y` |
+| `AMOUNT 250000` | Amount invested, in USD |
+| `RESET`, `HELP` | Start again, or list every command |
 
 ## The measures in plain English
 
@@ -44,6 +63,7 @@ These results use 500 days of history for each estimate and prices from 1998 to 
 - **No looking ahead.** Each day's VaR uses only the days before it. A test changes one day's return and checks that its VaR stays the same.
 - **Static data.** Prices are saved in a CSV, so the results can be reproduced and the app needs no API key or live feed.
 - **Checked against known events.** The tests compare the saved S&P 500 data with its published falls, such as 56.8% in 2008 and 33.9% in the Covid crash.
+- **One path for every action.** Typed commands and clicks go through the same tested code in [`risk/commands.py`](risk/commands.py).
 - **Formulas are separate from the interface.** They are all in [`risk/measures.py`](risk/measures.py).
 
 ## Run it
@@ -96,7 +116,7 @@ python -m pytest
 
 ```
 app.py          Streamlit interface
-risk/           Data loading, formulas and charts
+risk/           Data loading, formulas, charts and commands
 data/           Saved prices and their source
 docs/           Screenshot
 tests/          Tests
